@@ -14,6 +14,7 @@
 2. `docs/planning/manager-prerequisite-contract-checklist.md`
 3. `ourclaw/docs/architecture/manager-reuse.md`
 4. `ourclaw/docs/planning/session-resume.md`
+5. `ourclaw/docs/contracts/manager-runtime-surface.md`
 
 ## 3. MVP 推荐接入面
 
