@@ -17,6 +17,16 @@ pub const MODULE_STAGE: ModuleStage = .foundation;
 
 pub const RuntimeRequest = types.RuntimeRequest;
 pub const RuntimeCallResult = types.RuntimeCallResult;
+pub const GatewayStatusSnapshot = types.GatewayStatusSnapshot;
+pub const ServiceStatusSnapshot = types.ServiceStatusSnapshot;
+pub const HeartbeatStatusSnapshot = types.HeartbeatStatusSnapshot;
+pub const SessionSnapshot = types.SessionSnapshot;
+pub const DiagnosticsSummarySnapshot = types.DiagnosticsSummarySnapshot;
+pub const MetricsSummarySnapshot = types.MetricsSummarySnapshot;
+pub const EventPollSnapshot = types.EventPollSnapshot;
+pub const TaskSummarySnapshot = types.TaskSummarySnapshot;
+pub const LogsRecentSnapshot = types.LogsRecentSnapshot;
+pub const ObserverRecentSnapshot = types.ObserverRecentSnapshot;
 pub const RuntimeInvoker = client.RuntimeInvoker;
 pub const RuntimeClient = client.RuntimeClient;
 pub const ConfigClient = config_client.ConfigClient;
