@@ -39,7 +39,13 @@ test "bridge exposes host-backed view model loading" {
     const Mock = struct {
         fn invoke(ptr: *anyopaque, allocator: std.mem.Allocator, request: rc.RuntimeRequest) anyerror!rc.RuntimeCallResult {
             _ = ptr;
-            return .{ .ok = true, .success_json = try std.fmt.allocPrint(allocator, "{{\"method\":\"{s}\"}}", .{request.method}) };
+            if (std.mem.eql(u8, request.method, "gateway.status")) {
+                return .{ .ok = true, .success_json = try allocator.dupe(u8, "{\"running\":true,\"listenerReady\":true,\"bindHost\":\"127.0.0.1\",\"bindPort\":8787,\"requestCount\":1,\"activeConnections\":0,\"streamSubscriptions\":0,\"handlerAttached\":true}") };
+            }
+            if (std.mem.eql(u8, request.method, "service.status")) {
+                return .{ .ok = true, .success_json = try allocator.dupe(u8, "{\"serviceState\":\"running\",\"installed\":true,\"enabled\":true,\"autostart\":true,\"daemonState\":\"running\",\"restartBudgetRemaining\":2,\"gatewayRunning\":true,\"hostRunning\":true,\"hostLoopActive\":true,\"gatewayHandlerAttached\":true,\"bindHost\":\"127.0.0.1\",\"bindPort\":8787}") };
+            }
+            return .{ .ok = true, .success_json = try allocator.dupe(u8, "{\"beatCount\":3,\"healthy\":true,\"lastBeatMs\":1,\"ageMs\":2,\"staleAfterMs\":15000}") };
         }
     };
 
